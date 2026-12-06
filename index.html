@@ -70,6 +70,7 @@
 
         <hr style="border: none; border-top: 1px solid #2a3448; margin: 30px 0 20px;">
     <h2 style="color: #00f5a0; margin: 0;">🎲 Password Generator</h2>
+        <button type="button" id="memBtn" style="margin-top: 12px; background: #00b4d8; color: #0b1220; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer;">🧠 Memorable</button>
     <p class="subtitle">Get a strong random password in one click.</p>
     <div id="genOut" style="background: #0b1220; border: 1px dashed #00f5a0; border-radius: 10px; padding: 14px; font-family: monospace; font-size: 18px; word-break: break-all; min-height: 24px;">Click Generate</div>
     <button type="button" id="genBtn" style="margin-top: 12px; background: #00f5a0; color: #0b1220; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer;">🎲 Generate</button>
@@ -110,7 +111,21 @@
       setTimeout(() => this.textContent = "📋 Copy", 1500);
     });
 
-    
+        document.getElementById("memBtn").addEventListener("click", function () {
+      const words = ["tiger", "mango", "river", "cloud", "rocket", "pixel", "falcon", "ocean",
+        "planet", "shadow", "cricket", "guitar", "thunder", "lemon", "castle", "dragon",
+        "silver", "forest", "comet", "panda", "sunset", "jungle", "laser", "storm"];
+      const random = new Uint32Array(5);
+      crypto.getRandomValues(random);
+      const picked = [];
+      for (let i = 0; i < 4; i++) {
+        let w = words[random[i] % words.length];
+        picked.push(w.charAt(0).toUpperCase() + w.slice(1));
+      }
+      const number = random[4] % 100;
+      document.getElementById("genOut").textContent = picked.join("-") + "-" + number + "!";
+    });
+
     function checkPassword() {
       const pwd = document.getElementById("pwd").value;
       let score = 0;
