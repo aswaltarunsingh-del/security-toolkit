@@ -68,6 +68,13 @@
     <div id="result">Start typing</div>
     <ul id="tips"></ul>
 
+        <hr style="border: none; border-top: 1px solid #2a3448; margin: 30px 0 20px;">
+    <h2 style="color: #00f5a0; margin: 0;">🎲 Password Generator</h2>
+    <p class="subtitle">Get a strong random password in one click.</p>
+    <div id="genOut" style="background: #0b1220; border: 1px dashed #00f5a0; border-radius: 10px; padding: 14px; font-family: monospace; font-size: 18px; word-break: break-all; min-height: 24px;">Click Generate</div>
+    <button type="button" id="genBtn" style="margin-top: 12px; background: #00f5a0; color: #0b1220; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer;">🎲 Generate</button>
+    <button type="button" id="copyBtn" style="margin-top: 12px; background: none; color: #00f5a0; border: 1px solid #00f5a0; padding: 10px 20px; border-radius: 20px; cursor: pointer;">📋 Copy</button>
+
     <p class="footer">🔐 Security Toolkit | Made on GitHub Pages</p>
   </div>
 
@@ -83,6 +90,27 @@
       }
     });
 
+      document.getElementById("genBtn").addEventListener("click", function () {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*?";
+      const length = 16;
+      const random = new Uint32Array(length);
+      crypto.getRandomValues(random);
+      let password = "";
+      for (let i = 0; i < length; i++) {
+        password += chars[random[i] % chars.length];
+      }
+      document.getElementById("genOut").textContent = password;
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", function () {
+      const text = document.getElementById("genOut").textContent;
+      if (text === "Click Generate") return;
+      navigator.clipboard.writeText(text);
+      this.textContent = "✅ Copied!";
+      setTimeout(() => this.textContent = "📋 Copy", 1500);
+    });
+
+    
     function checkPassword() {
       const pwd = document.getElementById("pwd").value;
       let score = 0;
