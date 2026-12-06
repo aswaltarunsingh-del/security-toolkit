@@ -63,7 +63,6 @@
     <p class="subtitle">By Tango. Your password never leaves your browser.</p>
 
     <input type="password" id="pwd" placeholder="Type a password..." oninput="checkPassword()">
-        <button type="button" id="eye" style="margin-top: 10px; background: none; border: 1px solid #00f5a0; color: #00f5a0; padding: 6px 14px; border-radius: 20px; cursor: pointer;">👁️ Show</button>
     <div class="bar-bg"><div id="bar"></div></div>
     <div id="result">Start typing</div>
     <ul id="tips"></ul>
@@ -72,17 +71,6 @@
   </div>
 
   <script>
-        document.getElementById("eye").addEventListener("click", function () {
-      const box = document.getElementById("pwd");
-      if (box.type === "password") {
-        box.type = "text";
-        this.textContent = "🙈 Hide";
-      } else {
-        box.type = "password";
-        this.textContent = "👁️ Show";
-      }
-    });
-
     function checkPassword() {
       const pwd = document.getElementById("pwd").value;
       let score = 0;
