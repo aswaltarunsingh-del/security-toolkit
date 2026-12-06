@@ -111,19 +111,20 @@
       setTimeout(() => this.textContent = "📋 Copy", 1500);
     });
 
-        document.getElementById("memBtn").addEventListener("click", function () {
-      const words = ["tiger", "mango", "river", "cloud", "rocket", "pixel", "falcon", "ocean",
-        "planet", "shadow", "cricket", "guitar", "thunder", "lemon", "castle", "dragon",
-        "silver", "forest", "comet", "panda", "sunset", "jungle", "laser", "storm"];
-      const random = new Uint32Array(5);
+          document.getElementById("memBtn").addEventListener("click", function () {
+      const words = ["Tiger", "Mango", "Falcon", "Silver", "Rocket", "Planet",
+        "Dragon", "Forest", "Castle", "Guitar", "Sunset", "Jungle", "Thunder", "Shadow"];
+      const sixLetter = words.filter(w => w.length === 6);
+      const symbols = "!@#$%&*?";
+      const random = new Uint32Array(7);
       crypto.getRandomValues(random);
-      const picked = [];
-      for (let i = 0; i < 4; i++) {
-        let w = words[random[i] % words.length];
-        picked.push(w.charAt(0).toUpperCase() + w.slice(1));
+      let password = sixLetter[random[0] % sixLetter.length];
+      password += symbols[random[1] % symbols.length];
+      password += symbols[random[2] % symbols.length];
+      for (let i = 3; i < 7; i++) {
+        password += random[i] % 10;
       }
-      const number = random[4] % 100;
-      document.getElementById("genOut").textContent = picked.join("-") + "-" + number + "!";
+      document.getElementById("genOut").textContent = password;
     });
 
     function checkPassword() {
