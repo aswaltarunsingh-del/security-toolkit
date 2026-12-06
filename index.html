@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tango | Security Toolkit</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #0b1220, #111c33);
+      color: #e6edf3;
+    }
+    .card {
+      background: #161f33;
+      border: 1px solid #00f5a0;
+      box-shadow: 0 0 25px rgba(0, 245, 160, 0.25);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 420px;
+    }
+    h1 { color: #00f5a0; margin: 10px 0; }
+    .subtitle { color: #9aa7b8; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin-top: 20px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #334;
+      background: #0b1220;
+      color: #e6edf3;
+    }
+    .bar-bg {
+      height: 10px;
+      background: #2a3448;
+      border-radius: 5px;
+      margin-top: 15px;
+      overflow: hidden;
+    }
+    #bar {
+      height: 100%;
+      width: 0%;
+      background: red;
+      transition: width 0.3s, background 0.3s;
+    }
+    #result { margin-top: 12px; font-weight: bold; font-size: 18px; }
+    ul { text-align: left; color: #9aa7b8; font-size: 14px; padding-left: 20px; }
+    .footer { margin-top: 20px; color: #667; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="font-size: 60px;">🛡️</div>
+    <h1>Password Strength Checker</h1>
+    <p class="subtitle">By Tango. Your password never leaves your browser.</p>
+
+    <input type="password" id="pwd" placeholder="Type a password..." oninput="checkPassword()">
+    <div class="bar-bg"><div id="bar"></div></div>
+    <div id="result">Start typing</div>
+    <ul id="tips"></ul>
+
+    <p class="footer">🔐 Security Toolkit | Made on GitHub Pages</p>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const pwd = document.getElementById("pwd").value;
+      let score = 0;
+      const tips = [];
+
+      if (pwd.length >= 8) score++; else tips.push("Use at least 8 characters");
+      if (pwd.length >= 12) score++; else tips.push("12+ characters is even better");
+      if (/[A-Z]/.test(pwd)) score++; else tips.push("Add an UPPERCASE letter");
+      if (/[a-z]/.test(pwd)) score++; else tips.push("Add a lowercase letter");
+      if (/[0-9]/.test(pwd)) score++; else tips.push("Add a number");
+      if (/[^A-Za-z0-9]/.test(pwd)) score++; else tips.push("Add a symbol like ! @ # $");
+
+      const levels = [
+        { text: "Very weak 😟", color: "#ff3b3b" },
+        { text: "Very weak 😟", color: "#ff3b3b" },
+        { text: "Weak 😕", color: "#ff7a00" },
+        { text: "Okay 🙂", color: "#ffd000" },
+        { text: "Good 😀", color: "#9be15d" },
+        { text: "Strong 💪", color: "#00e676" },
+        { text: "Very strong 🔒", color: "#00f5a0" }
+      ];
+
+      const bar = document.getElementById("bar");
+      const result = document.getElementById("result");
+
+      if (pwd.length === 0) {
+        bar.style.width = "0%";
+        result.textContent = "Start typing";
+        result.style.color = "#e6edf3";
+        document.getElementById("tips").innerHTML = "";
+        return;
+      }
+
+      bar.style.width = (score / 6) * 100 + "%";
+      bar.style.background = levels[score].color;
+      result.textContent = levels[score].text;
+      result.style.color = levels[score].color;
+      document.getElementById("tips").innerHTML =
+        tips.map(t => "<li>" + t + "</li>").join("");
+    }
+  </script>
+</body>
+</html>
